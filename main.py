@@ -10,6 +10,10 @@ client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 ORDERS_DB = {
     "A123": {"order_id": "A123", "status": "Shipped", "eta": "Tomorrow"},
     "B456": {"order_id": "B456", "status": "Processing", "eta": "3-5 business days"},
+    "C789": {"order_id": "C789", "status": "Delivered", "eta": "Delivered yesterday"},
+    "D321": {"order_id": "D321", "status": "Out for Delivery", "eta": "Today by 6:00 PM"},
+    "E654": {"order_id": "E654", "status": "Delayed", "eta": "2 additional business days"},
+    "F987": {"order_id": "F987", "status": "Cancelled", "eta": "N/A"},
 }
 
 CUSTOMERS_DB = {
@@ -24,6 +28,24 @@ CUSTOMERS_DB = {
         "email": "tunde@example.com",
         "tier": "Standard",
         "latest_order_id": "B456",
+    },
+    "chioma@example.com": {
+        "name": "Chioma Nwosu",
+        "email": "chioma@example.com",
+        "tier": "Enterprise",
+        "latest_order_id": "C789",
+    },
+    "kola@example.com": {
+        "name": "Kola Balogun",
+        "email": "kola@example.com",
+        "tier": "Pro",
+        "latest_order_id": "D321",
+    },
+    "zainab@example.com": {
+        "name": "Zainab Musa",
+        "email": "zainab@example.com",
+        "tier": "Standard",
+        "latest_order_id": "E654",
     },
 }
 
