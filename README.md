@@ -1,4 +1,4 @@
-# TicketPilot — Support Ticket Triage Agent (Gemini API Tool Calling)
+# TicketPilot - Support Ticket Triage Agent (Gemini API Tool Calling)
 
 An AI engineering project built with the `google-genai` SDK (`gemini-2.5-flash`) that demonstrates how Large Language Models use **function calling (tool use)** to retrieve real-time data from Python functions instead of guessing—evolving from a single-turn tool-calling script (Week 1) into a multi-turn **Support Ticket Triage Agent** (Week 2).
 
@@ -33,10 +33,10 @@ In Week 2, the single-prompt script was upgraded into **TicketPilot**, a batch s
 
 ## Project Structure
 
-- `main.py` — Defines the triage `SYSTEM_PROMPT`, the 5 support tools, `TOOL_REGISTRY`, rate-limit retry logic, and the multi-round `triage_ticket` loop with a `max_rounds` safety cap.
-- `tickets.json` — 12 sample support tickets covering shipping lookups, missing order IDs, eligible/ineligible refunds, bug reports, corporate inquiries, and high-risk escalations.
-- `.gitignore` — Excludes `.env` and `venv/` so secret API keys are never committed to Git.
-- `.env` *(local only)* — Stores `GEMINI_API_KEY`.
+- `main.py` - Defines the triage `SYSTEM_PROMPT`, the 5 support tools, `TOOL_REGISTRY`, rate-limit retry logic, and the multi-round `triage_ticket` loop with a `max_rounds` safety cap.
+- `tickets.json` - 12 sample support tickets covering shipping lookups, missing order IDs, eligible/ineligible refunds, bug reports, corporate inquiries, and high-risk escalations.
+- `.gitignore` - Excludes `.env` and `venv/` so secret API keys are never committed to Git.
+- `.env` *(local only)* - Stores `GEMINI_API_KEY`.
 
 ## How to Run
 
