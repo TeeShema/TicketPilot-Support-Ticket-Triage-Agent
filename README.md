@@ -1,6 +1,6 @@
 # TicketPilot - Support Ticket Triage Agent (Gemini API Tool Calling)
 
-An AI engineering project built with the `google-genai` SDK (`gemini-2.5-flash`) that demonstrates how Large Language Models use **function calling (tool use)** to retrieve real-time data from Python functions instead of guessing—evolving from a single-turn tool-calling script (Week 1) into a multi-turn **Support Ticket Triage Agent** (Week 2).
+An AI engineering project built with the `google-genai` SDK (`gemini-2.5-flash`) that demonstrates how Large Language Models use **function calling (tool use)** to retrieve real-time data from Python functions instead of guessing, evolving from a single-turn tool-calling script (Week 1) into a multi-turn **Support Ticket Triage Agent** (Week 2).
 
 ## What is a Tool Call?
 
@@ -16,11 +16,11 @@ LLMs cannot directly run code or access private databases on their own. **Tool c
 In Week 2, the single-prompt script was upgraded into **TicketPilot**, a batch support-ticket triage agent with automatic function calling disabled (`disable=True`) so the Python glue loop stays in full control across multiple tool rounds.
 
 ### Toolset
-- `classify_ticket_category(text: str)` — Classifies ticket text into `billing`, `shipping`, `bug`, or `other` using keyword matching.
-- `lookup_order_status(order_id: str)` — Retrieves order status, ETA, delivery window metadata, and refundability from `ORDERS_DB`.
-- `lookup_customer(email: str)` — Looks up customer profile details and `latest_order_id` from `CUSTOMERS_DB` when an order ID is missing.
-- `check_refund_eligibility(order_id: str)` — Evaluates whether an order is eligible for a standard refund based on order status and the 30-day delivery window.
-- `escalate_to_human(reason: str, ticket_id: str = "UNKNOWN")` — Flags high-risk, ambiguous, or policy-exception tickets for human review and tracks escalation count across the batch.
+- `classify_ticket_category(text: str)` - Classifies ticket text into `billing`, `shipping`, `bug`, or `other` using keyword matching.
+- `lookup_order_status(order_id: str)` - Retrieves order status, ETA, delivery window metadata, and refundability from `ORDERS_DB`.
+- `lookup_customer(email: str)` - Looks up customer profile details and `latest_order_id` from `CUSTOMERS_DB` when an order ID is missing.
+- `check_refund_eligibility(order_id: str)` - Evaluates whether an order is eligible for a standard refund based on order status and the 30-day delivery window.
+- `escalate_to_human(reason: str, ticket_id: str = "UNKNOWN")` - Flags high-risk, ambiguous, or policy-exception tickets for human review and tracks escalation count across the batch.
 
 ### Multi-Round Tool-Calling Loop & Safeguards
 - **Manual Glue Loop:** Inspects `FunctionCall` parts on each turn, executes the matching Python function from `TOOL_REGISTRY`, and appends structured `FunctionResponse` parts back into `contents` until the model returns a final reply.
@@ -28,7 +28,7 @@ In Week 2, the single-prompt script was upgraded into **TicketPilot**, a batch s
 - **Retry & Pacing:** Includes automatic retry handling and request pacing for transient rate-limit (`429`) and server (`503`) responses during batch runs.
 
 ### Prompt & Tool Refinement Highlights
-- **Preventing Unnecessary Customer Lookups:** Tightened `SYSTEM_PROMPT` so `lookup_customer` is only invoked for order, shipping, or refund tickets missing an `order_id`, avoiding unnecessary lookups on pure bug reports (`T-107`–`T-109`).
+- **Preventing Unnecessary Customer Lookups:** Tightened `SYSTEM_PROMPT` so `lookup_customer` is only invoked for order, shipping, or refund tickets missing an `order_id`, avoiding unnecessary lookups on pure bug reports (`T-107`-`T-109`).
 - **Argument Resilience:** Made `ticket_id` optional in `escalate_to_human` and guarded tool execution with `try/except TypeError` after catching a missing-argument call during batch testing.
 
 ## Project Structure
@@ -44,6 +44,7 @@ In Week 2, the single-prompt script was upgraded into **TicketPilot**, a batch s
    ```bash
    git clone [https://github.com/TeeShema/TicketPilot-Support-Ticket-Triage-Agent.git](https://github.com/TeeShema/TicketPilot-Support-Ticket-Triage-Agent.git)
    cd TicketPilot-Support-Ticket-Triage-Agent
+   ```
 
 2. **Create and activate a virtual environment:**
    ```bash
@@ -60,7 +61,7 @@ In Week 2, the single-prompt script was upgraded into **TicketPilot**, a batch s
    ```
 
 4. **Configure your API key:**
-   Create a `.env` file in the project root and add your free key from [Google AI Studio](https://aistudio.google.com/):
+   Create a `.env` file in the project root and add your free key from Google AI Studio:
    ```env
    GEMINI_API_KEY=your_api_key_here
    ```
