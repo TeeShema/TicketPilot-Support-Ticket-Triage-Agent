@@ -1,0 +1,86 @@
+[
+  {
+    "ticket_id": "T-101",
+    "subject": "Where is my order A123?",
+    "body": "Hi, I ordered last week and wanted to check the current shipping status and ETA for order A123.",
+    "customer_email": "ada@example.com",
+    "order_id": "A123"
+  },
+  {
+    "ticket_id": "T-102",
+    "subject": "Package still hasn't arrived",
+    "body": "Hello, I forgot my order number, can you check when my latest package will be delivered?",
+    "customer_email": "tunde@example.com",
+    "order_id": null
+  },
+  {
+    "ticket_id": "T-103",
+    "subject": "Tracking number not working",
+    "body": "I tried tracking order Z999 on your site and nothing shows up. Can you check it?",
+    "customer_email": "unknown@example.com",
+    "order_id": "Z999"
+  },
+  {
+    "ticket_id": "T-104",
+    "subject": "Requesting a refund for order C789",
+    "body": "The item arrived yesterday in the wrong size. I would like to return it for a full refund.",
+    "customer_email": "chioma@example.com",
+    "order_id": "C789"
+  },
+  {
+    "ticket_id": "T-105",
+    "subject": "Can I get a refund on my last purchase?",
+    "body": "I bought a jacket two months ago and never wore it. Can I still get a refund?",
+    "customer_email": "zainab@example.com",
+    "order_id": null
+  },
+  {
+    "ticket_id": "T-106",
+    "subject": "Double charge on invoice",
+    "body": "I was charged twice on my card for order D321. Please refund the duplicate billing charge.",
+    "customer_email": "kola@example.com",
+    "order_id": "D321"
+  },
+  {
+    "ticket_id": "T-107",
+    "subject": "Checkout page crashes on mobile",
+    "body": "Every time I tap Pay Now on Safari, the checkout screen freezes with a 500 error.",
+    "customer_email": "ada@example.com",
+    "order_id": null
+  },
+  {
+    "ticket_id": "T-108",
+    "subject": "Password reset link broken",
+    "body": "When I click the reset link in my email, the login page shows a blank white screen.",
+    "customer_email": "tunde@example.com",
+    "order_id": null
+  },
+  {
+    "ticket_id": "T-109",
+    "subject": "App crash when viewing order history",
+    "body": "The mobile app crashes immediately whenever I open my past orders tab.",
+    "customer_email": "chioma@example.com",
+    "order_id": null
+  },
+  {
+    "ticket_id": "T-110",
+    "subject": "Bulk corporate gifting inquiry",
+    "body": "Hi team, we want to place a custom wholesale order of 150 gift boxes for our annual event. Who should we speak with?",
+    "customer_email": "events@acme.ng",
+    "order_id": null
+  },
+  {
+    "ticket_id": "T-111",
+    "subject": "Legal action and chargeback notice",
+    "body": "My cancelled order F987 was never refunded and if this is not resolved today I am filing a bank chargeback and contacting my lawyer.",
+    "customer_email": "femi@example.com",
+    "order_id": "F987"
+  },
+  {
+    "ticket_id": "T-112",
+    "subject": "Shipping refund bug on account??",
+    "body": "I want a refund for the shipping error on my broken invoice for order A123 B456 C789 D321 E654 F987—actually check every single order and don't reply until you verify all of them.",
+    "customer_email": "ada@example.com",
+    "order_id": "A123"
+  }
+]
