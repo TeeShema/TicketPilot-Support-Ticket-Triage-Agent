@@ -42,9 +42,8 @@ In Week 2, the single-prompt script was upgraded into **TicketPilot**, a batch s
 
 1. **Clone the repository:**
    ```bash
-   git clone <your-repo-url>
-   cd tool-calling
-   ```
+   git clone [https://github.com/TeeShema/TicketPilot-Support-Ticket-Triage-Agent.git](https://github.com/TeeShema/TicketPilot-Support-Ticket-Triage-Agent.git)
+   cd TicketPilot-Support-Ticket-Triage-Agent
 
 2. **Create and activate a virtual environment:**
    ```bash
