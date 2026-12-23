@@ -5,7 +5,9 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from google import genai
-from google.genai import errors, types
+from google.genai import types
+
+from rag import search_policy_docs
 
 load_dotenv()
 
@@ -97,10 +99,13 @@ For each support ticket:
 2. Only if the ticket is about an order, shipping, or refund AND `order_id` is missing or null, call `lookup_customer` using `customer_email` to find `latest_order_id`. Do NOT call `lookup_customer` for bug reports or general inquiries.
 3. When a ticket asks about shipping status, delivery ETA, or a specific order, call `lookup_order_status`.
 4. When a ticket asks about a refund or billing adjustment on an order, always check both `lookup_order_status` and `check_refund_eligibility` before replying about a refund.
-5. Call `escalate_to_human` if the customer threatens legal action or a bank chargeback, requests an exception to policy, or the ticket is too ambiguous or contradictory to resolve safely.
-6. Keep your final response concise and structured with:
-   - Suggested Category: <billing | shipping | bug | other>
-   - Draft Reply: <short, polite, grounded response>
+5. Before drafting any reply that mentions a refund, deadline, shipping window, warranty, or policy rule, call `search_policy_docs` first.
+6. Call `escalate_to_human` if the customer threatens legal action or a bank chargeback, requests an exception to policy, or the ticket is too ambiguous or contradictory to resolve safely.
+7. Keep your final response concise and structured with:
+  - Suggested Category: <billing | shipping | bug | other>
+  - Draft Reply: <short, polite, grounded response>
+  - Policy Citations: <comma-separated chunk_id values from search_policy_docs, or none>
+If a policy question is not covered by any retrieved policy chunk, explicitly say "cannot confirm" instead of inventing a rule.
 Never guess order statuses, ETAs, or refund eligibility when a tool returns an error or missing record."""
 
 
@@ -231,6 +236,7 @@ TOOL_REGISTRY = {
     "classify_ticket_category": classify_ticket_category,
     "check_refund_eligibility": check_refund_eligibility,
     "escalate_to_human": escalate_to_human,
+    "search_policy_docs": search_policy_docs,
 }
 
 

@@ -70,3 +70,22 @@ In Week 2, the single-prompt script was upgraded into **TicketPilot**, a batch s
    ```bash
    python main.py
    ```
+
+   ## Week 3: Policy-Grounded Replies (RAG)
+
+To prevent the agent from guessing refund, shipping, or warranty rules, TicketPilot now includes a lightweight Retrieval-Augmented Generation (RAG) module exposed as a callable tool.
+
+### What Was Added
+- **`policies/`** - Four short `.txt` policy documents containing concrete company rules:
+  - `refund_policy.txt`
+  - `shipping_policy.txt`
+  - `escalation_policy.txt`
+  - `warranty_policy.txt`
+- **`rag.py`** - Handles text chunking (`chunk_text`), embedding via `gemini-embedding-001`, SHA-256 hash-keyed JSON caching (`policy_cache.json`, gitignored so unchanged chunks are not re-embedded), and cosine similarity search (`search_policy_docs(query, top_k=3)`).
+- **`main.py`** - Registers `search_policy_docs` alongside the Week 2 tools in `TOOL_REGISTRY` and updates `SYSTEM_PROMPT` to:
+  1. Call `search_policy_docs` before drafting any reply mentioning refunds, deadlines, shipping windows, warranties, or policy rules.
+  2. Cite the retrieved `chunk_id`(s) under `Policy Citations:`.
+  3. Explicitly respond **"cannot confirm"** instead of inventing rules when a policy is not covered by the documents.
+
+### How Retrieval Fits Into the Tool-Calling Loop
+Rather than forcing retrieval as a fixed pre-step on every ticket, `search_policy_docs` works as a standard callable tool. For bug reports (e.g., `T-107`) or simple order-status lookups (`T-101`), the model skips retrieval. For policy-related tickets (`T-104`, `T-105`, `T-106`, `T-111`), the model invokes `search_policy_docs` mid-loop, reads the top-3 ranked chunks, and cites the relevant `chunk_id` in its final reply.
